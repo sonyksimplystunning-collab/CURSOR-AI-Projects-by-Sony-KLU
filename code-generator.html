@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --bg-elev: #12151a;
+            --text: #e9edf1;
+            --muted: #a5b0bb;
+            --primary: #6ea8fe;
+            --primary-700: #4f87da;
+            --border: #25303b;
+            --chip: #1b2230;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .codegen-hero {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center center;
+            margin: -20px;
+            padding: 20px;
+        }
+        .codegen-inner {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .codegen-card {
+            background: rgba(17, 22, 29, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            padding: 18px;
+        }
+        .codegen-title { margin: 6px 6px 12px; }
+        .codegen-form { display: grid; gap: 10px; }
+        .codegen-row { display: flex; gap: 10px; align-items: center; }
+        .codegen-select { background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; flex: 1; }
+        .btn { cursor: pointer; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+        .btn:hover { background: #171b22; }
+        .btn-small { padding: 8px 10px; font-size: 14px; }
+        .codegen-input { width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px; resize: vertical; }
+        .codegen-cta { align-self: start; background: linear-gradient(90deg, #7c3aed, #6ea8fe); border: 0; color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .codegen-cta:hover { filter: brightness(1.05); }
+        .codegen-output { margin-top: 12px; background: #0a0d12; color: #cfe3ff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow: auto; max-height: 360px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    </style>
+</head>
+<body>
+    <section id="codegen" class="codegen-hero">
+        <div class="codegen-inner">
+            <div class="codegen-card" role="region" aria-labelledby="codegenTitle">
+                <h2 id="codegenTitle" class="codegen-title">Code Generator</h2>
+                <form id="codegenForm" class="codegen-form" autocomplete="off">
+                    <div class="codegen-row">
+                        <label class="sr-only" for="codegenLang">Language</label>
+                        <select id="codegenLang" class="codegen-select" aria-label="Language">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="sql">SQL</option>
+                        </select>
+                        <button id="codegenCopy" class="btn btn-small" type="button" title="Copy output">Copy</button>
+                    </div>
+                    <label class="sr-only" for="codegenPrompt">Prompt</label>
+                    <textarea id="codegenPrompt" class="codegen-input" rows="3" placeholder="Describe the code to generate..." aria-label="Prompt"></textarea>
+                    <button id="codegenRun" class="codegen-cta" type="submit">Generate</button>
+                </form>
+                <pre class="codegen-output"><code id="codegenOutput"></code></pre>
+            </div>
+        </div>
+    </section>
+    <script>
+        const codegenForm = document.getElementById('codegenForm');
+        const codegenPrompt = document.getElementById('codegenPrompt');
+        const codegenLang = document.getElementById('codegenLang');
+        const codegenOutput = document.getElementById('codegenOutput');
+        const codegenCopy = document.getElementById('codegenCopy');
+
+        function generateCode(lang, prompt) {
+            const p = prompt || "demo component";
+            if (lang === "javascript") {
+                return `// ${p}\nfunction main() {\n  console.log('Hello from generated JS');\n}\n\nmain();`;
+            }
+            if (lang === "python") {
+                return `# ${p}\n\ndef main():\n    print('Hello from generated Python')\n\n\nif __name__ == '__main__':\n    main()`;
+            }
+            if (lang === "html") {
+                return `<!-- ${p} -->\n<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8" />\n    <title>Generated</title>\n  </head>\n  <body>\n    <h1>Hello from generated HTML</h1>\n  </body>\n</html>`;
+            }
+            if (lang === "css") {
+                return `/* ${p} */\n:root { --brand: rebeccapurple; }\n.button { background: var(--brand); color: #fff; padding: 10px 14px; border-radius: 8px; }`;
+            }
+            if (lang === "sql") {
+                return `-- ${p}\nCREATE TABLE demo (id INTEGER PRIMARY KEY, name TEXT);`;
+            }
+            return `// ${p}`;
+        }
+
+        if (codegenForm) {
+            codegenForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const prompt = (codegenPrompt?.value || "").trim();
+                const lang = codegenLang?.value || "javascript";
+                const code = generateCode(lang, prompt);
+                if (codegenOutput) {
+                    codegenOutput.textContent = code;
+                }
+            });
+        }
+
+        if (codegenCopy && codegenOutput) {
+            codegenCopy.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(codegenOutput.textContent || "");
+                    codegenCopy.textContent = "Copied";
+                    setTimeout(() => (codegenCopy.textContent = "Copy"), 1200);
+                } catch (_) {}
+            });
+        }
+    </script>
+</body>
+</html>
+

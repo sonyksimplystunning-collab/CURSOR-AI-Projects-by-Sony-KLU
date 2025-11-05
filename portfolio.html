@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maham Codes • Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#hero" class="brand" aria-label="Homepage">
+                <div class="logo" aria-hidden="true">MC</div>
+                <div class="brand-text">
+                    <h1 class="name">Maham Codes</h1>
+                    <p class="tagline">Full-Stack Developer</p>
+                </div>
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <button id="themeToggle" class="btn btn-secondary icon-btn" type="button" aria-label="Switch to light theme">
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm7-5a1 1 0 0 1 1 1 1 1 0 1 1-2 0 1 1 0 0 1 1-1zM4 12a1 1 0 0 1 1-1 1 1 0 1 1 0 2 1 1 0 0 1-1-1zm11.95 6.536a1 1 0 0 1 1.414 0l.707.708a1 1 0 0 1-1.414 1.414l-.707-.708a1 1 0 0 1 0-1.414zM5.343 5.343a1 1 0 0 1 1.414 0l.707.708A1 1 0 0 1 6.05 7.465l-.707-.708a1 1 0 0 1 0-1.414zm12.02 0a1 1 0 0 1 0 1.414l-.707.708a1 1 0 1 1-1.414-1.414l.707-.708a1 1 0 0 1 1.414 0zM6.05 16.536a1 1 0 0 1 0 1.414l-.707.708a1 1 0 1 1-1.414-1.414l.707-.708a1 1 0 0 1 1.414 0z"/>
+                    </svg>
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 1 0 9.79 9.79z"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container" id="hero">
+            <div class="hero-left">
+                <div class="avatar-wrap">
+                    <img id="profileImage" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="Profile">
+                </div>
+            </div>
+            <div class="hero-right">
+                <h2 id="headline">I build fast, accessible web apps.</h2>
+                <p id="subheadline">Clean UI, robust APIs, and attention to detail. Based in Your City.</p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="#projects">See my work</a>
+                    <a class="btn btn-outline" href="#contact">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" id="about">
+            <h3>About</h3>
+            <p id="aboutText">I'm a developer focused on delivering intuitive, performant interfaces and scalable backend systems. I enjoy working end‑to‑end from concept to production.</p>
+        </section>
+
+        <section class="container section" id="skills">
+            <h3>Skills</h3>
+            <ul id="skillsList" class="chips">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>Node.js</li>
+            </ul>
+        </section>
+
+        <section class="container section" id="projects">
+            <div class="section-head">
+                <h3>Projects</h3>
+                <p class="section-sub">A selection of recent work.</p>
+            </div>
+            <div id="projectsGrid" class="projects-grid">
+                <article class="card">
+                    <h4 class="card-title">Landing Page Revamp</h4>
+                    <p class="card-text">Redesigned and rebuilt a marketing site, improving conversions by 23%.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-small" href="#" target="_blank" rel="noopener">View</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h4 class="card-title">Analytics Dashboard</h4>
+                    <p class="card-text">Built a real-time dashboard with auth, charts, and role-based access.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-small" href="#" target="_blank" rel="noopener">View</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h4 class="card-title">API Platform</h4>
+                    <p class="card-text">Designed and deployed a scalable REST API used by mobile clients.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-small" href="#" target="_blank" rel="noopener">View</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section" id="contact">
+            <h3>Contact</h3>
+            <p>Email: <a id="contactEmail" href="mailto:you@example.com">you@example.com</a></p>
+            <p>LinkedIn: <a id="linkPrimary" href="#" target="_blank" rel="noopener">Your LinkedIn</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> Maham Codes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="portfolio-script.js"></script>
+</body>
+</html>
+

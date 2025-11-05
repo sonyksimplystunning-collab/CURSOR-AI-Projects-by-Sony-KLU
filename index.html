@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maham Codes • Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --bg-elev: #12151a;
+            --text: #e9edf1;
+            --muted: #a5b0bb;
+            --primary: #6ea8fe;
+            --primary-700: #4f87da;
+            --accent: #81f0d6;
+            --card: #11161d;
+            --border: #25303b;
+            --chip: #1b2230;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        h1 {
+            font-size: 42px;
+            margin: 0 0 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 18px;
+            margin: 0;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+            border-color: var(--primary);
+        }
+        .project-number {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .project-title {
+            font-size: 24px;
+            margin: 0 0 12px;
+            color: var(--text);
+        }
+        .project-description {
+            color: var(--muted);
+            margin: 0 0 16px;
+            line-height: 1.6;
+        }
+        .project-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .project-link:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Maham Codes</h1>
+            <p class="subtitle">Explore my web projects</p>
+        </header>
+
+        <div class="projects-grid">
+            <a href="portfolio.html" class="project-card">
+                <div class="project-number">Project 1</div>
+                <h2 class="project-title">Portfolio</h2>
+                <p class="project-description">A clean, modern portfolio website with dark/light theme toggle, smooth scrolling, and responsive design.</p>
+                <span class="project-link">View Project →</span>
+            </a>
+
+            <a href="signup.html" class="project-card">
+                <div class="project-number">Project 2</div>
+                <h2 class="project-title">Sign Up Form</h2>
+                <p class="project-description">Beautiful sign-up form with password visibility toggle, icon inputs, and gradient CTA button.</p>
+                <span class="project-link">View Project →</span>
+            </a>
+
+            <a href="code-generator.html" class="project-card">
+                <div class="project-number">Project 3</div>
+                <h2 class="project-title">Code Generator</h2>
+                <p class="project-description">Generate code snippets in multiple languages with a stunning Himalayas background.</p>
+                <span class="project-link">View Project →</span>
+            </a>
+
+            <a href="quote-generator.html" class="project-card">
+                <div class="project-number">Project 4</div>
+                <h2 class="project-title">Quote Generator</h2>
+                <p class="project-description">Get inspiring quotes with scenic backgrounds. Copy quotes and shuffle backgrounds dynamically.</p>
+                <span class="project-link">View Project →</span>
+            </a>
+
+            <a href="chat.html" class="project-card">
+                <div class="project-number">Project 5</div>
+                <h2 class="project-title">Ask Maham Codes</h2>
+                <p class="project-description">AI-powered chat interface integrated with Anthropic API for interactive conversations.</p>
+                <span class="project-link">View Project →</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>© <span id="year"></span> Maham Codes. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

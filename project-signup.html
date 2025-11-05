@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Sign Up UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+      :root{--bg:#0b0d10;--text:#e9edf1;--muted:#a5b0bb;--border:#25303b;--primary:#6ea8fe}
+      *{box-sizing:border-box}body{margin:0;font-family:"Inter",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%, #7c3aed55, transparent 60%),var(--bg);color:var(--text)}
+      .wrap{min-height:100vh;display:grid;place-items:center;padding:40px}
+      .card{width:100%;max-width:460px;background:#12151a;border:1px solid var(--border);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.35);padding:28px}
+      h1{text-align:center;margin:6px 0 18px}
+      .row{position:relative;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:999px;padding:8px 14px 8px 14px;margin-bottom:12px}
+      .row input{flex:1;background:transparent;border:0;color:var(--text);outline:none;padding:10px}
+      .eye{position:absolute;right:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:6px}
+      .terms{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-top:6px}
+      .cta{margin-top:12px;width:100%;border:0;border-radius:999px;padding:12px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7c3aed,#6ea8fe);box-shadow:0 12px 26px rgba(124,58,237,.45);cursor:pointer}
+      .signin{color:var(--muted);text-align:center;margin-top:8px}
+      a{color:var(--primary);text-decoration:none}
+      a:hover{text-decoration:underline}
+    </style>
+</head>
+<body>
+  <main class="wrap">
+    <form class="card" autocomplete="off">
+      <h1>Sign Up</h1>
+      <div class="row"><input type="text" placeholder="Name" required></div>
+      <div class="row"><input type="email" placeholder="E-mail" required></div>
+      <div class="row"><input id="pw" type="password" placeholder="Password" required><button class="eye" id="togglePw" type="button" aria-label="Show password">👁️</button></div>
+      <label class="terms"><input type="checkbox" required> <span>I read and agree to <a href="#">Terms &amp; Conditions</a></span></label>
+      <button class="cta" type="submit">Create Account</button>
+      <div class="signin">Already have an account? <a href="#">Sign in</a></div>
+    </form>
+  </main>
+  <script>
+    document.getElementById('togglePw').addEventListener('click',()=>{
+      const pw=document.getElementById('pw');
+      const is=pw.type==='password'; pw.type=is?'text':'password';
+    });
+  </script>
+</body>
+</html>
+
+

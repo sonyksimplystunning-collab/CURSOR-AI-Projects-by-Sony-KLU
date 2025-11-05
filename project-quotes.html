@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Quote Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0d10;--text:#e9edf1;--muted:#a5b0bb;--border:#25303b;--primary:#6ea8fe}
+    *{box-sizing:border-box}body{margin:0;font-family:"Inter",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop') center/cover fixed;color:var(--text)}
+    .wrap{min-height:100vh;display:grid;place-items:center;padding:40px}
+    .card{width:100%;max-width:760px;background:rgba(17,22,29,.82);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:22px;text-align:center}
+    h1{margin:6px 6px 10px}
+    blockquote{font-size:22px;margin:10px 0}
+    .meta{color:var(--muted);margin-bottom:12px}
+    .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .btn{background:var(--primary);border:0;color:#07111a;font-weight:800;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .btn:hover{background:#4f87da;color:#fff}
+    .alt{background:#1b2230;border:1px solid var(--border);color:var(--text)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" role="region" aria-labelledby="t">
+      <h1 id="t">Quote Generator</h1>
+      <blockquote id="q">“Click Generate to get an inspiring quote.”</blockquote>
+      <div id="a" class="meta">— Unknown</div>
+      <div class="actions">
+        <button id="gen" class="btn">Generate</button>
+        <button id="copy" class="btn alt">Copy</button>
+        <button id="bg" class="btn alt">Shuffle Background</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const fb=[
+      {t:'The best way to predict the future is to invent it.',a:'Alan Kay'},
+      {t:'Simplicity is the soul of efficiency.',a:'Austin Freeman'},
+      {t:'Programs must be written for people to read.',a:'Harold Abelson'},
+      {t:'First, solve the problem. Then, write the code.',a:'John Johnson'},
+      {t:'Make it work, make it right, make it fast.',a:'Kent Beck'}
+    ];
+    async function rand(){
+      try{const r=await fetch('https://api.quotable.io/random',{cache:'no-store'});if(r.ok){const d=await r.json();return{t:d.content,a:d.author}}}catch(_){ }
+      return fb[Math.floor(Math.random()*fb.length)];
+    }
+    function render(q){document.getElementById('q').textContent=`“${q.t}”`;document.getElementById('a').textContent=q.a?`— ${q.a}`:'— Unknown'}
+    document.getElementById('gen').onclick=async()=>render(await rand());
+    document.getElementById('copy').onclick=async()=>{const text=`${document.getElementById('q').textContent} ${document.getElementById('a').textContent}`.trim();await navigator.clipboard.writeText(text);const b=document.getElementById('copy');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+    document.getElementById('bg').onclick=()=>{const topics=['mountains','forest','ocean','desert','northern lights','sunrise'];const q=encodeURIComponent(topics[Math.floor(Math.random()*topics.length)]);document.body.style.backgroundImage=`linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.55)), url('https://source.unsplash.com/1600x900/?${q}')`};
+  </script>
+</body>
+</html>
+
+

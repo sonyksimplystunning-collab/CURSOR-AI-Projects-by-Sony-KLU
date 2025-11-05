@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Code Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0d10;--text:#e9edf1;--muted:#a5b0bb;--border:#25303b;--primary:#6ea8fe}
+    *{box-sizing:border-box}body{margin:0;font-family:"Inter",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1600&auto=format&fit=crop') center/cover fixed;color:var(--text)}
+    .wrap{min-height:100vh;display:grid;place-items:center;padding:40px}
+    .card{width:100%;max-width:900px;background:rgba(17,22,29,.85);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:18px}
+    h1{margin:6px 6px 12px}
+    .row{display:flex;gap:10px;align-items:center}
+    select,textarea{background:#12151a;color:var(--text);border:1px solid var(--border);border-radius:10px}
+    select{padding:10px 12px}
+    textarea{width:100%;padding:12px;resize:vertical}
+    .cta{background:linear-gradient(90deg,#7c3aed,#6ea8fe);border:0;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+    pre{margin-top:12px;background:#0a0d12;color:#cfe3ff;border:1px solid var(--border);border-radius:12px;padding:14px;max-height:360px;overflow:auto}
+    .btn{background:#1b2230;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" role="region" aria-labelledby="t">
+      <h1 id="t">Code Generator</h1>
+      <div class="row">
+        <select id="lang">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="sql">SQL</option>
+        </select>
+        <button id="copy" class="btn" type="button">Copy</button>
+      </div>
+      <textarea id="prompt" rows="3" placeholder="Describe the code to generate..."></textarea>
+      <button id="run" class="cta" type="button">Generate</button>
+      <pre><code id="out"></code></pre>
+    </section>
+  </main>
+  <script>
+    function gen(lang,p){
+      const t=p||'demo component';
+      if(lang==='javascript')return `// ${t}\nfunction main(){\n  console.log('Hello from generated JS');\n}\n\nmain();`;
+      if(lang==='python')return `# ${t}\n\ndef main():\n    print('Hello from generated Python')\n\n\nif __name__=='__main__':\n    main()`;
+      if(lang==='html')return `<!-- ${t} -->\n<!DOCTYPE html>\n<html>\n  <head><meta charset=\"utf-8\"/><title>Generated</title></head>\n  <body><h1>Hello from generated HTML</h1></body>\n</html>`;
+      if(lang==='css')return `/* ${t} */\n:root{--brand:rebeccapurple}.button{background:var(--brand);color:#fff;padding:10px 14px;border-radius:8px}`;
+      if(lang==='sql')return `-- ${t}\nCREATE TABLE demo(id INTEGER PRIMARY KEY,name TEXT);`;
+      return `// ${t}`;
+    }
+    const out=document.getElementById('out');
+    document.getElementById('run').onclick=()=>{out.textContent=gen(document.getElementById('lang').value,document.getElementById('prompt').value.trim())};
+    document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(out.textContent||'');const b=document.getElementById('copy');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  </script>
+</body>
+</html>
+
+

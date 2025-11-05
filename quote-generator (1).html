@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --bg-elev: #12151a;
+            --text: #e9edf1;
+            --muted: #a5b0bb;
+            --primary: #6ea8fe;
+            --primary-700: #4f87da;
+            --border: #25303b;
+            --chip: #1b2230;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .quote-hero {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center center;
+            margin: -20px;
+            padding: 20px;
+        }
+        .quote-inner {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .quote-card {
+            background: rgba(17,22,29,0.82);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            padding: 22px;
+            text-align: center;
+        }
+        .quote-title { margin: 6px 6px 10px; }
+        .quote-text { font-size: 22px; margin: 10px 0; color: #e9edf1; }
+        .quote-meta { color: var(--muted); margin-bottom: 12px; }
+        .quote-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .quote-btn { background: var(--primary); border: 0; color: #07111a; font-weight: 800; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+        .quote-btn:hover { background: var(--primary-700); color: #fff; }
+        .quote-btn.alt { background: var(--chip); color: var(--text); border: 1px solid var(--border); }
+        .quote-btn.alt:hover { background: #171b22; }
+    </style>
+</head>
+<body>
+    <section id="quotes" class="quote-hero">
+        <div class="quote-inner">
+            <div class="quote-card" role="region" aria-labelledby="quoteTitle">
+                <h2 id="quoteTitle" class="quote-title">Quote Generator</h2>
+                <blockquote class="quote-text" id="quoteText">"Click Generate to get an inspiring quote."</blockquote>
+                <div class="quote-meta" id="quoteMeta">— Unknown</div>
+                <div class="quote-actions">
+                    <button id="quoteGenerate" class="quote-btn">Generate</button>
+                    <button id="quoteCopy" class="quote-btn alt">Copy</button>
+                    <button id="quoteShuffleBg" class="quote-btn alt">Shuffle Background</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        const quoteText = document.getElementById('quoteText');
+        const quoteMeta = document.getElementById('quoteMeta');
+        const quoteGenerate = document.getElementById('quoteGenerate');
+        const quoteCopy = document.getElementById('quoteCopy');
+        const quoteShuffleBg = document.getElementById('quoteShuffleBg');
+
+        const fallbackQuotes = [
+            { t: "The best way to predict the future is to invent it.", a: "Alan Kay" },
+            { t: "Simplicity is the soul of efficiency.", a: "Austin Freeman" },
+            { t: "Programs must be written for people to read.", a: "Harold Abelson" },
+            { t: "First, solve the problem. Then, write the code.", a: "John Johnson" },
+            { t: "Make it work, make it right, make it fast.", a: "Kent Beck" }
+        ];
+
+        async function getRandomQuote() {
+            try {
+                const r = await fetch('https://api.quotable.io/random', { cache: 'no-store' });
+                if (r.ok) {
+                    const d = await r.json();
+                    return { t: d.content, a: d.author };
+                }
+            } catch (_) {}
+            return fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
+        }
+
+        function renderQuote(q) {
+            if (!q) return;
+            if (quoteText) quoteText.textContent = `"${q.t}"`;
+            if (quoteMeta) quoteMeta.textContent = q.a ? `— ${q.a}` : '— Unknown';
+        }
+
+        function shuffleQuoteBg() {
+            const el = document.querySelector('#quotes');
+            if (!el) return;
+            const topics = ['mountains', 'forest', 'ocean', 'desert', 'northern lights', 'sunrise'];
+            const q = encodeURIComponent(topics[Math.floor(Math.random() * topics.length)]);
+            const url = `https://source.unsplash.com/1600x900/?${q}`;
+            el.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('${url}')`;
+        }
+
+        if (quoteGenerate) {
+            quoteGenerate.addEventListener('click', async () => {
+                const q = await getRandomQuote();
+                renderQuote(q);
+            });
+        }
+
+        if (quoteCopy) {
+            quoteCopy.addEventListener('click', async () => {
+                const text = `${quoteText?.textContent || ''} ${quoteMeta?.textContent || ''}`.trim();
+                try {
+                    await navigator.clipboard.writeText(text);
+                    quoteCopy.textContent = "Copied";
+                    setTimeout(() => (quoteCopy.textContent = "Copy"), 1200);
+                } catch (_) {}
+            });
+        }
+
+        if (quoteShuffleBg) {
+            quoteShuffleBg.addEventListener('click', () => shuffleQuoteBg());
+        }
+    </script>
+</body>
+</html>
+

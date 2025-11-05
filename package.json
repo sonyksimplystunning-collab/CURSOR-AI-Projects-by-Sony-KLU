@@ -1,0 +1,17 @@
+{
+  "name": "demo-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio with Ask Maham Codes chatbot",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
+
+
